@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Builder</title>
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  background:#0f172a;
+  color:white;
+}
+
+/* MAIN */
+.main{
+  min-height:100vh;
+  background:
+    linear-gradient(rgba(15,23,42,.7),rgba(15,23,42,.7)),
+    url(https://images.pexels.com/photos/29719552/pexels-photo-29719552/free-photo-of-abstract-black-and-white-mountain-layers.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2);
+  background-size:cover;
+  background-position:center;
+  padding:60px 20px;
+}
+
+.main h1{
+  text-align:center;
+  font-size:48px;
+  font-weight:700;
+}
+
+.main p{
+  text-align:center;
+  margin-top:10px;
+  color:#cbd5f5;
+}
+
+/* APP */
+.sub-main{
+  max-width:1200px;
+  margin:50px auto;
+  background:rgba(255,255,255,.1);
+  backdrop-filter:blur(20px);
+  border-radius:20px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  overflow:hidden;
+}
+
+/* FORM */
+.form{
+  padding:40px;
+}
+
+.form h2{
+  margin-bottom:20px;
+}
+
+input,textarea{
+  width:100%;
+  padding:12px;
+  margin-bottom:14px;
+  border:none;
+  border-radius:10px;
+  background:rgba(24, 24, 24, 0.2);
+  color:white;
+}
+
+input::placeholder,textarea::placeholder{
+  color:#e5e7eb;
+}
+
+button{
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:12px;
+  background:linear-gradient(135deg,#444444,#aaaaaa);
+  color:white;
+  font-size:16px;
+  font-weight:600;
+  cursor:pointer;
+}
+
+/* PREVIEW */
+.preview{
+  background:white;
+  color:#111827;
+  padding:40px;
+}
+
+.resume{
+  animation:fade 0.6s ease;
+}
+
+.resume h1{
+  font-size:32px;
+}
+
+.contact{
+  color:#000000;
+  margin-bottom:20px;
+  font-weight:600;
+}
+
+.section-title{
+  margin-top:20px;
+  font-weight:700;
+  color:#343434;
+}
+
+ul{
+  padding-left:20px;
+}
+
+@keyframes fade{
+  from{opacity:0;transform:translateY(10px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .main{
+    grid-template-columns:1fr;
+  }
+}
+</style>
+</head>
+<body>
+    <div class="main">
+        <h1>Resume Builder</h1>
+        <p>We're working hard to bring you an amazing resume building experience.</p>
+        <div class="sub-main">
+            <div class="form">
+                <h2>Your Details</h2>
+                <input type="text" id="name" placeholder="Full-Name">
+                <input type="email" id="email" placeholder="Email Address">
+                <input type="tel" id="phone" placeholder="Phone Number">
+                <input type="text" id="address" placeholder="Location">
+                <textarea id="summary" placeholder="Professional Summary"></textarea>
+                <textarea id="skills" placeholder="Skills (comma separated)"></textarea>
+                <textarea id="education" placeholder="Education"></textarea>
+                <textarea id="experience" placeholder="Experience"></textarea>
+                <button onclick="generate()">Generate Resume</button>
+            </div>
+            <div class="preview">
+                <div class="resume">
+                    <h1 id="rName">Your Name</h1><br><br>
+                    <div class="contact" id="rContact">Email | Phone | Location</div>
+
+                    <div class="section-title">Summary</div>
+                    <p id="rSummary" style="color: #000000;"></p>
+
+                    <div class="section-title">Skills</div>
+                    <ul id="rSkills"></ul>
+
+                    <div class="section-title">Education</div>
+                    <p id="rEducation" style="color: #000000;"></p>
+
+                    <div class="section-title">Experience</div>
+                    <p id="rExperience" style="color: #000000;"></p>
+                </div>
+        </div>
+    </div>
+    <script>
+    function generate(){
+    let name=nameInput();
+    let email=emailInput();
+    let phone=phoneInput();
+    let address=addressInput();
+    let summary=summaryInput();
+    let skills=skillsInput();
+    let education=educationInput();
+    let experience=experienceInput();
+
+    if(!name||!email||!phone||!address||!summary||!skills||!education||!experience){
+        alert("Please fill all fields");
+        return;
+    }
+
+    document.getElementById("rName").innerText=name;
+    document.getElementById("rContact").innerText=email+" | "+phone+" | "+address;
+    document.getElementById("rSummary").innerText=summary;
+    document.getElementById("rEducation").innerText=education;
+    document.getElementById("rExperience").innerText=experience;
+
+    let list="";
+    let arr=skills.split(",");
+    for(let i=0;i<arr.length;i++){
+        list+="<li>"+arr[i].trim()+"</li>";
+    }
+    document.getElementById("rSkills").innerHTML=list;
+    }
+
+    function nameInput(){return document.getElementById("name").value;}
+    function emailInput(){return document.getElementById("email").value;}
+    function phoneInput(){return document.getElementById("phone").value;}
+    function addressInput(){return document.getElementById("address").value;}   
+    function summaryInput(){return document.getElementById("summary").value;}
+    function skillsInput(){return document.getElementById("skills").value;}
+    function educationInput(){return document.getElementById("education").value;}
+    function experienceInput(){return document.getElementById("experience").value;}
+</script>
+</body>
+</html>
